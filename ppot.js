@@ -25,7 +25,7 @@ function playRound(playerSelection) {
         result = ('You win! ' + playerSelection + ' beats ' + computerSelection
             + "<br><br>Player score: " + playerScore + "<br>Computer score: " + computerScore)
 
-        if (playerScore == 5) {
+        if (playerScore == 10) {
             result += '<br><br>You won the game! Reload the page to play again'
             disableButtons()
         }
@@ -39,7 +39,7 @@ function playRound(playerSelection) {
         result = ('You lose! ' + computerSelection + ' beats ' + playerSelection
             + "<br><br>Player score: " + playerScore + "<br>Computer score: " + computerScore)
 
-        if (computerScore == 5) {
+        if (computerScore == 10) {
             result += '<br><br>I won the game! Reload the page to play again'
             disableButtons()
         }
@@ -54,7 +54,11 @@ buttons.forEach(button =>{
         playRound(button.value)
     })
 })
-
-
-
  
+const rebootBtn = document.getElementById('rebootBtn');
+
+  rebootBtn.addEventListener('click', () => {
+  if (confirm('¿Seguro que quieres reiniciar la página?')) {
+ location.reload();
+     }
+  });
